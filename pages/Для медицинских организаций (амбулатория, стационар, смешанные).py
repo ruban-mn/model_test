@@ -50,8 +50,8 @@ for i in range(29):  # Цикл от 0 до 18
 
 dictionary = dict(zip(Answers_respond_list, New_col)) # создаем  словарь для переименования стобцов
 Answers_respond = Answers_respond.rename(columns=dictionary) # переименовываем столбцы в начальном датафрейме
-Answers_respond['v30'] = Answers_respond['v8'].map({'менее 1 часа': 1, '3 часа': 3})
-Answers_respond['v31'] = Answers_respond['v22'].map({'менее 7 календарных дней': 6, '13 календарных дней': 13})
+Answers_respond['v30'] = Answers_respond['v8'].map({'менее 1 часа': 1})
+Answers_respond['v31'] = Answers_respond['v22'].map({'менее 7 календарных дней': 6})
 
 # Рассчитываем значение для нового столбца
 def calculate_value(row):
@@ -151,8 +151,8 @@ for i in range(36):  # Цикл от 0 до 18
 
 dictionary1 = dict(zip(Answers_respond_list1, New_col1)) # создаем  словарь для переименования стобцов
 Answers_respond1 = Answers_respond1.rename(columns=dictionary1) # переименовываем столбцы в начальном датафрейме
-Answers_respond1['v36'] = Answers_respond1['v8'].map({'менее 15 календарных дней': 14, '15 календарных дней': 15})
-Answers_respond1['v37'] = Answers_respond1['v15'].map({'менее 1 часа': 1, '3 часа': 3})
+Answers_respond1['v36'] = Answers_respond1['v8'].map({'менее 15 календарных дней': 14})
+Answers_respond1['v37'] = Answers_respond1['v15'].map({'менее 1 часа': 1})
 Answers_respond1['v38'] = Answers_respond1['v29'].map({'менее 7 календарных дней': 6})
 
 # Рассчитываем значение для нового столбца
@@ -371,13 +371,13 @@ ans_all = ans_all.reset_index(drop=True)
 name_org = chek_list.filter(like='Наименование организации').copy()
 
 Raschet_ballov = name_org
-Raschet_ballov['Истенд'] = chek_list.filter(like='НА СТЕНДЕ').sum(axis=1)
-Raschet_ballov['Исайт'] = chek_list.filter(like='НА САЙТЕ').sum(axis=1)
-Raschet_ballov['Инорм-стенд'] = chek_list.filter(like='НА СТЕНДЕ').count(axis=1)
-Raschet_ballov['Инорм-сайт'] = chek_list.filter(like='НА САЙТЕ').count(axis=1)
+Raschet_ballov['Истенд'] = chek_list.filter(like='на СТЕНДЕ').sum(axis=1)
+Raschet_ballov['Исайт'] = chek_list.filter(like='на САЙТЕ').sum(axis=1)
+Raschet_ballov['Инорм-стенд'] = chek_list.filter(like='на СТЕНДЕ').count(axis=1)
+Raschet_ballov['Инорм-сайт'] = chek_list.filter(like='на САЙТЕ').count(axis=1)
 Raschet_ballov['Пинф'] = round(0.5*((Raschet_ballov['Истенд']/Raschet_ballov['Инорм-стенд'])+(Raschet_ballov['Исайт']/Raschet_ballov['Инорм-сайт']))*100, 2)
 Raschet_ballov['Тдист'] = 30
-Raschet_ballov['Сдист'] = chek_list.filter(like='Наличие и функционирование на официальном сайте').sum(axis=1)
+Raschet_ballov['Сдист'] = chek_list.filter(like='Отметьте функционирующие способы взаимодействия').sum(axis=1)
 Raschet_ballov['Пдист'] = Raschet_ballov['Тдист']*Raschet_ballov['Сдист']
 Raschet_ballov['Пдист'].where(Raschet_ballov['Пдист'] <= 100, 100, inplace=True)
 Raschet_ballov['Устенд'] = ans_all['_v2_']
@@ -386,7 +386,7 @@ Raschet_ballov['Уобщ-стенд'] = ans_all['_v1_']
 Raschet_ballov['Уобщ-сайт'] = ans_all['_v3_']
 Raschet_ballov['Поткруд'] = round(0.5*((Raschet_ballov['Устенд']/Raschet_ballov['Уобщ-стенд'])+(Raschet_ballov['Усайт']/Raschet_ballov['Уобщ-сайт']))*100, 2)
 Raschet_ballov['К1'] = round(0.3*Raschet_ballov['Пинф'] + 0.3*Raschet_ballov['Пдист'] + 0.4*Raschet_ballov['Поткруд'], 2)
-Raschet_ballov['Ткомф'] = chek_list.filter(like='Обеспечение в организации комфортных условий').sum(axis=1)
+Raschet_ballov['Ткомф'] = chek_list.filter(like='Укажите наличие следующих комфортных условий').sum(axis=1)
 Raschet_ballov['Скомф'] = 20
 Raschet_ballov['Пкомф.усл'] = Raschet_ballov['Ткомф']*Raschet_ballov['Скомф']
 Raschet_ballov['Пкомф.усл'].where(Raschet_ballov['Пкомф.усл'] <= 100, 100, inplace=True)
@@ -398,11 +398,11 @@ Raschet_ballov['Укомф'] = ans_all['_v42_']
 Raschet_ballov['Чобщ0'] = ans_all['_v53_']
 Raschet_ballov['Пкомфуд'] = round(Raschet_ballov['Укомф']/Raschet_ballov['Чобщ0']*100, 2)
 Raschet_ballov['К2'] = round(0.3*Raschet_ballov['Пкомф.усл'] + 0.4*Raschet_ballov['Пожид'] + 0.3*Raschet_ballov['Пкомфуд'], 2)
-Raschet_ballov['Торгдост'] = chek_list.filter(like='Оборудование территории').sum(axis=1)
+Raschet_ballov['Торгдост'] = chek_list.filter(like='Укажите наличие оборудования среды').sum(axis=1)
 Raschet_ballov['Соргдост'] = 20
 Raschet_ballov['Поргдост'] = Raschet_ballov['Торгдост']*Raschet_ballov['Соргдост']
 Raschet_ballov['Поргдост'].where(Raschet_ballov['Поргдост'] <= 100, 100, inplace=True)
-Raschet_ballov['Туслугдост'] = chek_list.filter(like='Обеспечение в организации условий доступности').sum(axis=1)
+Raschet_ballov['Туслугдост'] = chek_list.filter(like='Укажите наличие следующих условий доступности').sum(axis=1)
 Raschet_ballov['Суслугдост'] = 20
 Raschet_ballov['Пуслугдост'] = Raschet_ballov['Туслугдост']*Raschet_ballov['Суслугдост']
 Raschet_ballov['Пуслугдост'].where(Raschet_ballov['Пуслугдост'] <= 100, 100, inplace=True)
@@ -448,10 +448,10 @@ chek_list = chek_list.rename(columns=dict_chek) # переименовываем
 name_org1 = pd.DataFrame({'us0': chek_list['us0']}) 
 chek_list_stend = chek_list.iloc[:, 1:60]  # Датафрейм с 1-5 столбцами
 chek_list_sait = chek_list.iloc[:, 61:120]  # Датафрейм с 6-10 столбцами = df.iloc[:, 0:5]  # Датафрейм с 1-5 столбцами
-chek_list_dist = chek_list.iloc[:, 121:124]  # Датафрейм с 6-10 столбцами
-chek_list_komf = chek_list.iloc[:, 125:133]
-chek_list_obor_inv = chek_list.iloc[:, 134:138]
-chek_list_sreda_inv = chek_list.iloc[:, 139:144]
+chek_list_dist = chek_list.iloc[:, 121:125]  # Датафрейм с 6-10 столбцами
+chek_list_komf = chek_list.iloc[:, 126:134]
+chek_list_obor_inv = chek_list.iloc[:, 135:139]
+chek_list_sreda_inv = chek_list.iloc[:, 140:145]
 
 chek_list_stend = pd.concat([name_org1, chek_list_stend], axis=1)
 chek_list_sait = pd.concat([name_org1, chek_list_sait], axis=1)
