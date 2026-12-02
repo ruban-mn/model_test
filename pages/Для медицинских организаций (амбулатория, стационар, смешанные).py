@@ -41,12 +41,17 @@ plase = st.text_input('Введите название территории в �
 #Answers_respond1=pd.read_excel(r"C:\отчеты 2024\2024 14 Ставрополь нок мед\Анкета СТАЦ АМБ Ставрополь 2024.xlsx")
 tm.sleep(30)
 
-Answers_respond_list = Answers_respond.columns.tolist() ##извлекаем наименования столбцов в список
+#Answers_respond_list = Answers_respond.columns.tolist() ##извлекаем наименования столбцов в список
 
-New_col = []  # Создаем пустой список
-for i in range(29):  # Цикл от 0 до 18
-    sim = i   # присваиваем номер
-    New_col.append('v' + str(sim))  # добавляем новый номер вопрса в список
+#New_col = []  # Создаем пустой список
+#for i in range(29):  # Цикл от 0 до 18
+    #sim = i   # присваиваем номер
+    #New_col.append('v' + str(sim))  # добавляем новый номер вопрса в список
+
+Answers_respond_list = Answers_respond.columns.tolist()
+n_cols = len(Answers_respond_list)
+
+New_col = ['v' + str(i) for i in range(n_cols)]
 
 dictionary = dict(zip(Answers_respond_list, New_col)) # создаем  словарь для переименования стобцов
 Answers_respond = Answers_respond.rename(columns=dictionary) # переименовываем столбцы в начальном датафрейме
