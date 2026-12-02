@@ -382,7 +382,7 @@ Raschet_ballov['Инорм-стенд'] = chek_list.filter(like='на СТЕНД
 Raschet_ballov['Инорм-сайт'] = chek_list.filter(like='на САЙТЕ').count(axis=1)
 Raschet_ballov['Пинф'] = round(0.5*((Raschet_ballov['Истенд']/Raschet_ballov['Инорм-стенд'])+(Raschet_ballov['Исайт']/Raschet_ballov['Инорм-сайт']))*100, 2)
 Raschet_ballov['Тдист'] = 30
-Raschet_ballov['Сдист'] = chek_list.filter(like='Отметьте функционирующие способы взаимодействия').sum(axis=1)
+Raschet_ballov['Сдист'] = chek_list.filter(like='Отметьте функционирующие дистанционные способы').sum(axis=1)
 Raschet_ballov['Пдист'] = Raschet_ballov['Тдист']*Raschet_ballov['Сдист']
 Raschet_ballov['Пдист'].where(Raschet_ballov['Пдист'] <= 100, 100, inplace=True)
 Raschet_ballov['Устенд'] = ans_all['_v2_']
